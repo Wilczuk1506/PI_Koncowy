@@ -12,6 +12,8 @@ private:
 	int current_selector_position = 0;
 	int current_menu_size = 3;
 
+	int menu_selector_position = -1;
+
 	int inventory_offset = 0; // to bedzie odpowiadalo za zawijanie sie inventory
 
 	enum SelectorState {
@@ -39,7 +41,7 @@ public:
 
 		for (int i = 0; i < 5; i++) {
 			menu_frame += VERTICAL_LINE;
-			menu_frame += current_selector_position == i && selectorState == Main ? " ► " : "    ";
+			menu_frame += (current_selector_position == i && selectorState == Main) || menu_selector_position == i ? " ► " : "    ";
 
 			switch (i) {
 			case 0:
@@ -68,7 +70,7 @@ public:
 
 					menu_frame += itemName ;
 					menu_frame += current_selector_position == i && selectorState == Inventory ? " " : "";
-					int amountOftabs = 4 - (itemName.length() + 6) / 8;
+					int amountOftabs = 5 - (itemName.length() + 6) / 8;
 					menu_frame.append(amountOftabs, '\t');
 					menu_frame += VERTICAL_LINE;
 				}
@@ -88,7 +90,7 @@ public:
 	std::string GenerateTopBorder() {
 		std::string topBorder = "╭───────────────╮";
 		if (selectorState == Inventory) {
-			topBorder += "╭──────────────────────────────╮";
+			topBorder += "╭──────────────────────────────────────╮";
 		}
 
 		return topBorder + '\n';
@@ -97,7 +99,7 @@ public:
 	std::string GenerateBottomBorder() {
 		std::string topBorder = "╰───────────────╯";
 		if (selectorState == Inventory) {
-			topBorder += "╰──────────────────────────────╯";
+			topBorder += "╰──────────────────────────────────────╯";
 		}
 
 		return topBorder + '\n';
@@ -110,6 +112,7 @@ public:
 				current_selector_position = 0;
 				current_menu_size = GameManager::Instance().player.inventory.size() > 5 ? 5 : GameManager::Instance().player.inventory.size();
 				selectorState = Inventory;
+				menu_selector_position = 1;
 			}
 			break;
 		default:
@@ -120,10 +123,10 @@ public:
 	void HandleBackspace() {
 		switch (selectorState) {
 		case Inventory:
-			current_selector_position = 0;
+			current_selector_position = 1;
 			current_menu_size = 3;
 			selectorState = Main;
-
+			menu_selector_position = -1;
 			break;
 		default:
 			break;
