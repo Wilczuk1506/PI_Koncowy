@@ -22,20 +22,26 @@ int main()
 
 	srand(time(NULL));
 
+	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+
+	DWORD mode = 0;
+	GetConsoleMode(hOut, &mode);
+
+	mode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+	SetConsoleMode(hOut, mode);
+
 	CONSOLE_CURSOR_INFO info = { 1, FALSE };
 	SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &info);
 
-	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-	COORD pos = { 0, 0 };
+	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
+	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
+	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
+	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
+	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
 
-	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
-	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
-	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
-	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
-	GameManager::Instance().player.AddItemToInventory(GameManager::Instance().itemList.GetRandomItem());
+	std::cout << "\x1b[2J"; // wyczyść ekran raz na starcie
 
 	while (true) {
-		SetConsoleCursorPosition(hConsole, pos);
 
 		if (GameManager::Instance().is_fight_active) {
 			FightMenuUI.GenerateNewFrame();

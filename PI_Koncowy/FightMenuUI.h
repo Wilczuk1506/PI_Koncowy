@@ -5,6 +5,9 @@
 class FightMenuUI
 {
 private:
+	const std::string HOME = "\x1b[H";
+	const std::string CLEAR_LINE = "\x1b[K";
+
 	int current_selector_position = 0;
 	int current_menu_size = 3;
 
@@ -25,6 +28,8 @@ private:
 public:
 	void GenerateNewFrame() {
 		menu_frame.clear();
+
+		menu_frame += HOME;
 
 		for (int i = 0; i < 5; i++) {
 
@@ -54,10 +59,11 @@ public:
 
 			}
 
+			menu_frame += CLEAR_LINE;
 			menu_frame += '\n';
 		}
 
-		std::cout << menu_frame;
+		std::cout << menu_frame << std::flush;
 	}
 
 	void HandleEnter() {
