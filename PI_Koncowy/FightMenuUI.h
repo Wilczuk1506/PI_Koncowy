@@ -7,6 +7,7 @@ class FightMenuUI
 private:
 	const std::string HOME = "\x1b[H";
 	const std::string CLEAR_LINE = "\x1b[K";
+	const std::string VERTICAL_LINE = "│";
 
 	int current_selector_position = 0;
 	int current_menu_size = 3;
@@ -29,28 +30,35 @@ public:
 	void GenerateNewFrame() {
 		menu_frame.clear();
 
+		
 		menu_frame += HOME;
 
-		for (int i = 0; i < 5; i++) {
+		menu_frame += CLEAR_LINE;
+		menu_frame += GenerateTopBorder();
 
+
+		for (int i = 0; i < 5; i++) {
+			menu_frame += VERTICAL_LINE;
 			menu_frame += current_selector_position == i && selectorState == Main ? " ► " : "    ";
 
 			switch (i) {
 			case 0:
-				menu_frame += "Attack \t|";
+				menu_frame += "Attack";
 				break;
 			case 1:
-				menu_frame += "Inventory \t|";
+				menu_frame += "Inventory";
 				break;
 			case 2:
-				menu_frame += "Check \t|";
+				menu_frame += "Check";
 				break;
 			default:
-				menu_frame += "\t\t|";
+				menu_frame += "\t";
 				break;
 			}
+			menu_frame += " \t" + VERTICAL_LINE;
 
 			if (selectorState == Inventory || selectorState == Item) {
+				menu_frame += VERTICAL_LINE;
 				menu_frame += current_selector_position == i && selectorState == Inventory ? " ► " : "    ";
 
 				if (i < GameManager::Instance().player.inventory.size()) {
@@ -60,9 +68,9 @@ public:
 
 					menu_frame += itemName ;
 					menu_frame += current_selector_position == i && selectorState == Inventory ? " " : "";
-					int amountOftabs = 4 - (itemName.length() + 5) / 8;
+					int amountOftabs = 4 - (itemName.length() + 6) / 8;
 					menu_frame.append(amountOftabs, '\t');
-					menu_frame += "|";
+					menu_frame += VERTICAL_LINE;
 				}
 
 			}
@@ -71,7 +79,28 @@ public:
 			menu_frame += '\n';
 		}
 
+		menu_frame += CLEAR_LINE;
+		menu_frame += GenerateBottomBorder();
+
 		std::cout << menu_frame << std::flush;
+	}
+
+	std::string GenerateTopBorder() {
+		std::string topBorder = "╭───────────────╮";
+		if (selectorState == Inventory) {
+			topBorder += "╭──────────────────────────────╮";
+		}
+
+		return topBorder + '\n';
+	}
+
+	std::string GenerateBottomBorder() {
+		std::string topBorder = "╰───────────────╯";
+		if (selectorState == Inventory) {
+			topBorder += "╰──────────────────────────────╯";
+		}
+
+		return topBorder + '\n';
 	}
 
 	void HandleEnter() {
