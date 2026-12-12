@@ -12,7 +12,7 @@ private:
 
 	enum SelectorState {
 		Main,
-		Inventory,
+		Inventory, 
 		Item,
 		Attack,
 		Check,
