@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PI_Koncowy/PI_Koncowy.vcxproj" Id="6ffdf6a8-e781-4c96-9606-6230b51eefc5" />
+</Solution>
