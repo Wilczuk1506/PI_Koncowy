@@ -33,17 +33,17 @@ public:
 
 		for (int i = 0; i < 5; i++) {
 
-			menu_frame += current_selector_position == i && selectorState == Main ? " >> " : "    ";
+			menu_frame += current_selector_position == i && selectorState == Main ? " ► " : "    ";
 
 			switch (i) {
 			case 0:
-				menu_frame += "Attack\t|";
+				menu_frame += "Attack \t|";
 				break;
 			case 1:
-				menu_frame += "Inventory\t|";
+				menu_frame += "Inventory \t|";
 				break;
 			case 2:
-				menu_frame += "Check\t|";
+				menu_frame += "Check \t|";
 				break;
 			default:
 				menu_frame += "\t\t|";
@@ -51,10 +51,18 @@ public:
 			}
 
 			if (selectorState == Inventory || selectorState == Item) {
-				menu_frame += current_selector_position == i && selectorState == Inventory ? " >> " : "    ";
+				menu_frame += current_selector_position == i && selectorState == Inventory ? " ► " : "    ";
 
 				if (i < GameManager::Instance().player.inventory.size()) {
-					menu_frame += GameManager::Instance().player.inventory[i].name;
+					std::string itemName = GameManager::Instance().player.inventory[i].name;
+					
+					//Tu sie dzieje magia zeby ladnie wygladalo RAAAAAAAAAAAAAAAAH
+
+					menu_frame += itemName ;
+					menu_frame += current_selector_position == i && selectorState == Inventory ? " " : "";
+					int amountOftabs = 4 - (itemName.length() + 5) / 8;
+					menu_frame.append(amountOftabs, '\t');
+					menu_frame += "|";
 				}
 
 			}
