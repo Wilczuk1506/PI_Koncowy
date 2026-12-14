@@ -3,17 +3,17 @@
 #include <ctime>
 
 #include "InputListener.h"
-#include "FightMenuUI.h"
+#include "MenuUI.h"
 
 InputListener inputListener;
-FightMenuUI FightMenuUI;
+MenuUI MenuUI;
 
 
 void Start() {
-	GameManager::Instance().inputEvents.OnArrowUpPressed.AddListener([] { FightMenuUI.MoveSelectorUp(); });
-	GameManager::Instance().inputEvents.OnArrowDownPressed.AddListener([] { FightMenuUI.MoveSeletorDown(); });
-	GameManager::Instance().inputEvents.OnEnterPressed.AddListener([] { FightMenuUI.HandleEnter(); });
-	GameManager::Instance().inputEvents.OnBackspacePressed.AddListener([] { FightMenuUI.HandleBackspace(); });
+	GameManager::Instance().inputEvents.OnArrowUpPressed.AddListener([] { MenuUI.MoveSelectorUp(); });
+	GameManager::Instance().inputEvents.OnArrowDownPressed.AddListener([] { MenuUI.MoveSeletorDown(); });
+	GameManager::Instance().inputEvents.OnEnterPressed.AddListener([] { MenuUI.HandleEnter(); });
+	GameManager::Instance().inputEvents.OnBackspacePressed.AddListener([] { MenuUI.HandleBackspace(); });
 }
 
 int main()
@@ -47,7 +47,7 @@ int main()
 	while (true) {
 
 		if (GameManager::Instance().is_fight_active) {
-			FightMenuUI.GenerateNewFrame();
+			MenuUI.GenerateNewFrame();
 		}
 		
 		inputListener.InputHandler();	

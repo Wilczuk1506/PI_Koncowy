@@ -2,7 +2,7 @@
 #include <string>
 #include <iostream>
 #include "GameManager.h"
-class FightMenuUI
+class MenuUI
 {
 private:
 	const std::string HOME = "\x1b[H";

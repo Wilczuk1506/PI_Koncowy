@@ -1,6 +1,6 @@
 #pragma once
 #include "Event.h"
-#include "Player.h"
+#include "Entity.h"
 #include "ItemList.h"
 #include <vector>
 
