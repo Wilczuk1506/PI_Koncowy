@@ -10,7 +10,15 @@ public:
 
     std::vector<Item> inventory;
 
-    Player();
+    Player()
+    {
+        health = 5;
+        damage = 3;
+        armor_class = 3;
+    }
 
-    void AddItemToInventory(const Item& item);
+    void AddItemToInventory(const Item& item)
+    {
+        inventory.push_back(item);
+    }
 };
