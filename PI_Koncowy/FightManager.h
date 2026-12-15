@@ -5,10 +5,5 @@ class FightManager
 {
 	std::vector<Enemy> enemies;
 
-	enum FightStage {
-		player,
-		enemies
-	};
-
 };
 

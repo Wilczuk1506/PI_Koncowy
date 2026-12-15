@@ -16,16 +16,7 @@ private:
 
 	int inventory_offset = 0; // to bedzie odpowiadalo za zawijanie sie inventory
 
-	enum SelectorState {
-		Main,
-		Inventory, 
-		Item,
-		Attack,
-		Check,
-		Map
-	};
-
-	SelectorState selectorState = Main;
+	int selectorSize = 1; // odpowiada za rozmiar renederowanego UI
 
 	std::string menu_frame = "";
 public:
@@ -41,7 +32,7 @@ public:
 
 		for (int i = 0; i < 5; i++) {
 			menu_frame += VERTICAL_LINE;
-			menu_frame += (current_selector_position == i && selectorState == Main) || menu_selector_position == i ? " ► " : "    ";
+			menu_frame += (current_selector_position == i && selectorSize == 1) || menu_selector_position == i ? " ► " : "    ";
 
 			switch (i) {
 			case 0:
@@ -59,9 +50,9 @@ public:
 			}
 			menu_frame += " \t" + VERTICAL_LINE;
 
-			if (selectorState == Inventory || selectorState == Item) {
+			if (selectorSize == 2) {
 				menu_frame += VERTICAL_LINE;
-				menu_frame += current_selector_position == i && selectorState == Inventory ? " ► " : "    ";
+				menu_frame += current_selector_position == i && selectorSize == 2 ? " ► " : "    ";
 
 				if (i < GameManager::Instance().player.inventory.size()) {
 					std::string itemName = GameManager::Instance().player.inventory[i].name;
@@ -69,7 +60,7 @@ public:
 					//Tu sie dzieje magia zeby ladnie wygladalo RAAAAAAAAAAAAAAAAH
 
 					menu_frame += itemName ;
-					menu_frame += current_selector_position == i && selectorState == Inventory ? " " : "";
+					menu_frame += current_selector_position == i && selectorSize == 2 ? " " : "";
 					int amountOftabs = 5 - (itemName.length() + 6) / 8;
 					menu_frame.append(amountOftabs, '\t');
 					menu_frame += VERTICAL_LINE;
@@ -89,7 +80,7 @@ public:
 
 	std::string GenerateTopBorder() {
 		std::string topBorder = "╭───────────────╮";
-		if (selectorState == Inventory) {
+		if (selectorSize == 2) {
 			topBorder += "╭──────────────────────────────────────╮";
 		}
 
@@ -98,7 +89,7 @@ public:
 
 	std::string GenerateBottomBorder() {
 		std::string topBorder = "╰───────────────╯";
-		if (selectorState == Inventory) {
+		if (selectorSize == 2) {
 			topBorder += "╰──────────────────────────────────────╯";
 		}
 
@@ -106,31 +97,32 @@ public:
 	}
 
 	void HandleEnter() {
-		switch (selectorState) {
-		case Main:
+		switch (selectorSize) {
+		case 1:
 			if (current_selector_position == 1) {
 				current_selector_position = 0;
 				current_menu_size = GameManager::Instance().player.inventory.size() > 5 ? 5 : GameManager::Instance().player.inventory.size();
-				selectorState = Inventory;
 				menu_selector_position = 1;
 			}
 			break;
 		default:
 			break;
 		}
+		selectorSize += 1;
 	}
 
 	void HandleBackspace() {
-		switch (selectorState) {
-		case Inventory:
+		switch (selectorSize) {
+		case 2:
 			current_selector_position = 1;
 			current_menu_size = 3;
-			selectorState = Main;
 			menu_selector_position = -1;
 			break;
 		default:
 			break;
 		}
+
+		selectorSize -= 1;
 	}
 
 	void MoveSelectorUp() {

@@ -43,7 +43,7 @@ public:
         inventory.push_back(item);
     }
 
-    std::string AttackEnemy(Enemy& enemy) {
+    std::string AttackEnemy(Entity& enemy) {
         float chance = (rand() % 100 + 1) / 100.0f;
         if (chance <= this->critChance) {
             enemy.IncreaseHealthPoints(2 * this->damagePoints);
@@ -60,10 +60,10 @@ class Enemy : public Entity{
 public:
     std::string name;
 
-    std::string AttackPlayer() {
+    std::string AttackPlayer(Player &player) {
         int chance = rand() % 20 + 1;
-        if (chance >= GameManager::Instance().player.armorClass) {
-            GameManager::Instance().player.ReduceHealthPoints(this->damagePoints);
+        if (chance >= player.armorClass) {
+            player.ReduceHealthPoints(this->damagePoints);
             return this->name + " hit you for " + std::to_string(this->damagePoints) + " damage!";
         }
         else {
