@@ -148,6 +148,7 @@
     <ClCompile Include="InputListener.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MenuUI.cpp" />
+    <ClCompile Include="Room.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -161,6 +162,7 @@
     <ClInclude Include="ItemList.h" />
     <ClInclude Include="InputListener.h" />
     <ClInclude Include="MenuUI.h" />
+    <ClInclude Include="Room.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

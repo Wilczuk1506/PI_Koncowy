@@ -3,6 +3,7 @@
 #include "Entity.h"
 #include "ItemList.h"
 #include <vector>
+#include "Room.h"
 
 class InputEvents {
 public:
@@ -20,6 +21,7 @@ public:
     Player player;
     ItemList itemList;
     InputEvents inputEvents;
+    Room currentRoom;
 
     static GameManager& Instance()
     {
