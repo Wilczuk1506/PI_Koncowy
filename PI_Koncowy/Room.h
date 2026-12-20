@@ -7,5 +7,13 @@ class Room
 public:
 	std::vector<Enemy> enemies;
 	Item reward_item;
+
+	void GenerateRoom() {
+
+	}
+
+	void GiveRoomReward() {
+
+	}
 };
 

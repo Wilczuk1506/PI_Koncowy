@@ -8,6 +8,8 @@ int main()
 {
 	PrepareConsole();
 	srand(time(NULL));
+
+
 }
 
 void PrepareConsole() {
