@@ -1,14 +1,10 @@
 ﻿#include <iostream>
 #include <windows.h>
 #include <ctime>
+#include <string>
 
-int main()
-{
-	PrepareConsole();
-	srand(time(NULL));
-
-	
-}
+#include "Player.h"
+#include "Enemy.h"
 
 void PrepareConsole() {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -27,3 +23,25 @@ void PrepareConsole() {
 
 	std::cout << "\x1b[2J";
 }
+
+
+int main()
+{
+	PrepareConsole();
+	srand(time(NULL));
+
+	Player player;
+	Enemy enemy{"kanapka", 50, 5, 0.0f, 1};
+
+	std::cout << enemy.health << std::endl;
+	std::cout << player.AttackEnemy(enemy) << std::endl;
+	std::cout << enemy.health << std::endl;
+	std::cout << player.health << std::endl;
+	std::cout << player.TakeDamageFromEnemy(enemy) << std::endl;
+	std::cout << player.health << std::endl;
+
+
+
+	return 0;
+}
+

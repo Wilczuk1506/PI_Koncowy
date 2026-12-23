@@ -139,31 +139,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ActionMenuUI.cpp" />
     <ClCompile Include="Enemy.cpp" />
-    <ClCompile Include="Event.cpp" />
-    <ClCompile Include="FrameGenerator.cpp" />
-    <ClCompile Include="GameManager.cpp" />
-    <ClCompile Include="Item.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
-    <ClCompile Include="Room.cpp" />
-    <ClCompile Include="Spell.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ActionMenuUI.h" />
-    <ClInclude Include="DamageType.h" />
     <ClInclude Include="Enemy.h" />
-    <ClInclude Include="Event.h" />
-    <ClInclude Include="FrameGenerator.h" />
-    <ClInclude Include="GameManager.h" />
-    <ClInclude Include="Item.h" />
     <ClInclude Include="Player.h" />
-    <ClInclude Include="Room.h" />
-    <ClInclude Include="Spell.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
