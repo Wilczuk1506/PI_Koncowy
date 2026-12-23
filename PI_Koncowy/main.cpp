@@ -27,18 +27,24 @@ void PrepareConsole() {
 
 int main()
 {
-	PrepareConsole();
+	//PrepareConsole();
 	srand(time(NULL));
-
 	Player player;
 	Enemy enemy{"kanapka", 50, 5, 0.0f, 1};
 
-	std::cout << enemy.health << std::endl;
-	std::cout << player.AttackEnemy(enemy) << std::endl;
-	std::cout << enemy.health << std::endl;
-	std::cout << player.health << std::endl;
-	std::cout << player.TakeDamageFromEnemy(enemy) << std::endl;
-	std::cout << player.health << std::endl;
+	//dodać powtarzalną walkę aż do śmierci :D
+	int i = 1;
+	while (player.health > 0 && enemy.health > 0) {
+		std::cout << "tura " + std::to_string(i) << std::endl;
+		std::cout << enemy.health << std::endl;
+		std::cout << player.AttackEnemy(enemy) << std::endl;
+		std::cout << enemy.health << std::endl;
+		std::cout << player.health << std::endl;
+		std::cout << player.TakeDamageFromEnemy(enemy) << std::endl;
+		std::cout << player.health << std::endl;
+		i++;
+	}
+
 
 
 

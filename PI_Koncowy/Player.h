@@ -12,7 +12,7 @@ public:
 	Player() {
 		this->health = 100;
 		this->damage = 15;
-		this->critRate = 20;
+		this->critRate = 10;
 		this->armorClass = 5;
 	}
 
