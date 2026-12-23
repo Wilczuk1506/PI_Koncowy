@@ -2,14 +2,12 @@
 #include <windows.h>
 #include <ctime>
 
-
-
 int main()
 {
 	PrepareConsole();
 	srand(time(NULL));
 
-
+	
 }
 
 void PrepareConsole() {

@@ -142,6 +142,7 @@
     <ClCompile Include="ActionMenuUI.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="Event.cpp" />
+    <ClCompile Include="FrameGenerator.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="Item.cpp" />
     <ClCompile Include="main.cpp" />
@@ -154,8 +155,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ActionMenuUI.h" />
+    <ClInclude Include="DamageType.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Event.h" />
+    <ClInclude Include="FrameGenerator.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Item.h" />
     <ClInclude Include="Player.h" />
