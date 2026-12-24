@@ -54,7 +54,9 @@ int main()
 
 	*/
 
+	while (room.isInCombat) {
 
+	}
 
 
 

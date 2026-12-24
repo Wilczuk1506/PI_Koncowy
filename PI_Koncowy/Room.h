@@ -8,6 +8,7 @@ class Room
 public:
 	std::vector<Enemy> enemies;
 	std::vector<std::string> roomRewardPocketItemNames;
+    bool isInCombat = true;
 
 	//będzie trzeba dodać jeszcze jakiś balans ale póki co to jebać
     //Doda się template'y pokoi gdzie parametrem tworzenia pokoju będzie difficulty wywodzące się z piętra, i potem tam będą losowani przeciwnicy, w tym bossy,
