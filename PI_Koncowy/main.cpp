@@ -48,7 +48,7 @@ int main()
 
 	//PrepareConsole();
 	Player player;
-	Room room{3};
+	Room room{2};
 
 	/*
 	Teraz będzie pora na zrobienie tur w combacie, czyli, pętla while wszyscy przeciwnicy żyją, wpierw atakuje gracz, potem pętla przez pozostałych przeciwników, w kółko i w kółko, 
@@ -71,7 +71,9 @@ int main()
 			}
 		}
 		room.RemoveDeadEnemies();
-
+	}
+	for (std::string itemName : room.roomRewardPocketItemNames) {
+		player.AddPocketItemByName(itemName);
 	}
 
 
