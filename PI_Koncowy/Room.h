@@ -28,7 +28,7 @@ public:
 	}
 
 	void RemoveDeadEnemies() {
-		for (Enemy& enemy : enemies) {
+		for (Enemy& _ : enemies) {
 			std::erase_if(enemies, [](const Enemy& enemy) {
 				return !enemy.isAlive;
 				});
@@ -37,5 +37,6 @@ public:
 			isInCombat = false;
 		}
 	}
+
 };
 

@@ -8,6 +8,9 @@
 #include "PocketItem.h"
 #include "ConstValues.h"
 #include "Random.h"
+#include "GameManager.h"
+
+
 class Player
 {
 public:
@@ -30,7 +33,7 @@ public:
 	{
 	}
 
-	std::string AttackEnemy(Enemy& enemy) {
+	void AttackEnemy(Enemy& enemy) {
 		int damageDeviationBonus = std::pow(damage, 0.25f);
 
 		int trueDamage = static_cast<int>((damage + Random::randomRange(-damageDeviationBonus, damageDeviationBonus)) * (1 - enemy.physicalReduction));
@@ -40,21 +43,32 @@ public:
 			trueDamage *= 2;
 		}
 
-		return (isCritical ? "Critical hit! " : "") + enemy.ReduceHealth(trueDamage);
+		enemy.ReduceHealth(trueDamage, isCritical);
 	}
 
-	std::string TakeDamageFromEnemy(Enemy& enemy) {
+	void TakeDamageFromEnemy(Enemy& enemy) {
 		bool isHit = Random::randomRange(1, 100) + enemy.toHitBonus >= armorClass;
 
 		if (isHit) {
 			int damageDeviationBonus = std::pow(enemy.damage, 0.25f);
+
 			int trueDamage = enemy.damage - Random::randomRange(-damageDeviationBonus, damageDeviationBonus);
 
 			health -= trueDamage;
-			return enemy.name + " hits you for " + std::to_string(trueDamage) + " damage!";
+			GameManager::Instance().ChangeMessage(enemy.name + " hits you for " + std::to_string(trueDamage) + " damage!");
+			return;
 		}
 
-		return enemy.name + " missed!";
+		GameManager::Instance().ChangeMessage(enemy.name + " missed!");
+	}
+
+	void AddPocketItemByName(std::string item) {
+		for (PocketItem pItem : inventory) {
+			if (pItem.name == item) {
+				pItem.quantity++;
+				GameManager::Instance().ChangeMessage(item + " was added to inventory!");
+			}
+		}
 	}
 };
 

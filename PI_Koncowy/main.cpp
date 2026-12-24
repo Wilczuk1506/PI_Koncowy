@@ -2,11 +2,13 @@
 #include <windows.h>
 #include <ctime>
 #include <string>
+#include <thread>
 
 #include "Player.h"
 #include "Enemy.h"
 #include "Event.h"
 #include "Room.h"
+#include "GameManager.h"
 
 void PrepareConsole() {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -30,10 +32,19 @@ void Print(auto cos) {
 	std::cout << cos << std::endl;
 }
 
+void ShowMessage() {
+	Print(GameManager::Instance().bonusMessage + GameManager::Instance().message); 
+	std::this_thread::sleep_for(std::chrono::milliseconds(500));
+	GameManager::Instance().bonusMessage = "";
+	GameManager::Instance().message = "";
+}
 
 int main()
 {
 	srand(time(NULL));
+
+
+	GameManager::Instance().events.OnMessageChanged.AddListener([] {ShowMessage();});
 
 	//PrepareConsole();
 	Player player;
@@ -60,15 +71,17 @@ int main()
 	while (room.isInCombat) {
 		std::cin >> chosenEnemy;
 
-		Print(player.AttackEnemy(room.enemies[chosenEnemy]));
+		player.AttackEnemy(room.enemies[chosenEnemy]);
 
 		for (Enemy enemy : room.enemies) {
 			if (enemy.isAlive) {
-				Print(player.TakeDamageFromEnemy(enemy));
+				player.TakeDamageFromEnemy(enemy);
 			}
 		}
 		room.RemoveDeadEnemies();
 	}
+
+
 
 
 
