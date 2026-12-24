@@ -50,16 +50,6 @@ int main()
 	Player player;
 	Room room{3};
 
-	std::cout << room.enemies[0].name << std::endl;
-	std::cout << room.enemies[0].health << std::endl;
-	std::cout << room.enemies[1].name << std::endl;
-	std::cout << room.enemies[1].health << std::endl;
-	std::cout << room.enemies[2].name << std::endl;
-	std::cout << room.enemies[2].health << std::endl;
-
-	Print(player.inventory[2].name);
-
-	Print(player.armorClass);
 	/*
 	Teraz będzie pora na zrobienie tur w combacie, czyli, pętla while wszyscy przeciwnicy żyją, wpierw atakuje gracz, potem pętla przez pozostałych przeciwników, w kółko i w kółko, 
 	jak wszyscy umrą, zrobić jakiś handle że zakończyć comabat, ale chyba na to za wcześnie
@@ -67,11 +57,13 @@ int main()
 
 	*/
 
+	//teraz zrobimy wyświetlanie info o przeciniwku jako sidequest
+
 	int chosenEnemy;
 	while (room.isInCombat) {
 		std::cin >> chosenEnemy;
 
-		player.AttackEnemy(room.enemies[chosenEnemy]);
+		player.AttackEnemy(room.enemies[chosenEnemy - 1]);
 
 		for (Enemy enemy : room.enemies) {
 			if (enemy.isAlive) {
@@ -79,6 +71,7 @@ int main()
 			}
 		}
 		room.RemoveDeadEnemies();
+
 	}
 
 
