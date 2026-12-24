@@ -5,6 +5,8 @@
 
 #include "Player.h"
 #include "Enemy.h"
+#include "Event.h"
+#include "Room.h"
 
 void PrepareConsole() {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -30,20 +32,14 @@ int main()
 	//PrepareConsole();
 	srand(time(NULL));
 	Player player;
-	Enemy enemy{"kanapka", 50, 5, 0.0f, 1};
+	Room room;
 
-	//dodać powtarzalną walkę aż do śmierci :D
-	int i = 1;
-	while (player.health > 0 && enemy.health > 0) {
-		std::cout << "tura " + std::to_string(i) << std::endl;
-		std::cout << enemy.health << std::endl;
-		std::cout << player.AttackEnemy(enemy) << std::endl;
-		std::cout << enemy.health << std::endl;
-		std::cout << player.health << std::endl;
-		std::cout << player.TakeDamageFromEnemy(enemy) << std::endl;
-		std::cout << player.health << std::endl;
-		i++;
-	}
+	std::cout << room.enemies[0].name << std::endl;
+	std::cout << room.enemies[0].health << std::endl;
+	std::cout << room.enemies[1].name << std::endl;
+	std::cout << room.enemies[1].health << std::endl;
+	std::cout << room.enemies[2].name << std::endl;
+	std::cout << room.enemies[2].health << std::endl;
 
 
 
