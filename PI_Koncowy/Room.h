@@ -7,17 +7,14 @@ class Room
 {
 public:
 	std::vector<Enemy> enemies;
-	std::string roomRewardPocketItemName;
+	std::vector<std::string> roomRewardPocketItemNames;
 
 	//będzie trzeba dodać jeszcze jakiś balans ale póki co to jebać
-	Room() :
-		enemies{
-			Random::enemy(),
-			Random::enemy(),
-			Random::enemy()
-		},
-		roomRewardPocketItemName(Random::pocketItemName())
-	{
-	}
+    Room(int roomSize) {
+        for (int i = 0; i < roomSize; i++) {
+            enemies.push_back(Random::enemy());
+            roomRewardPocketItemNames.push_back(Random::pocketItemName());
+        }
+    }
 };
 

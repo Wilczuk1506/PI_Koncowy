@@ -30,7 +30,7 @@ public:
 	}
 
 	std::string AttackEnemy(Enemy& enemy) {
-		int trueDamage = damage * (1 - enemy.physicalReduction);
+		int trueDamage = static_cast<int>(damage * (1 - enemy.physicalReduction));
 
 		bool isCritical = Random::randomRange(1, 100) >= critRate;
 		if (isCritical) {

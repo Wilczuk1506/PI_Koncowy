@@ -34,9 +34,8 @@ void Print(auto cos) {
 int main()
 {
 	//PrepareConsole();
-	srand(time(NULL));
 	Player player;
-	Room room;
+	Room room{3};
 
 	std::cout << room.enemies[0].name << std::endl;
 	std::cout << room.enemies[0].health << std::endl;
@@ -45,11 +44,13 @@ int main()
 	std::cout << room.enemies[2].name << std::endl;
 	std::cout << room.enemies[2].health << std::endl;
 
-	Print(room.roomRewardPocketItemName);
 	Print(player.inventory[2].name);
 
 	Print(player.armorClass);
-	
+	/*
+	dobra, tworzony jest pokój, rozmiar pokoju może być dany jako ilośc przeciwników
+	*/
+
 
 
 
