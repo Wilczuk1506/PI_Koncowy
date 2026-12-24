@@ -26,6 +26,10 @@ void PrepareConsole() {
 	std::cout << "\x1b[2J";
 }
 
+void Print(auto cos) {
+	std::cout << cos << std::endl;
+}
+
 
 int main()
 {
@@ -40,6 +44,12 @@ int main()
 	std::cout << room.enemies[1].health << std::endl;
 	std::cout << room.enemies[2].name << std::endl;
 	std::cout << room.enemies[2].health << std::endl;
+
+	Print(room.roomRewardPocketItemName);
+	Print(player.inventory[2].name);
+
+	Print(player.armorClass);
+	
 
 
 

@@ -1,6 +1,12 @@
 #pragma once
 #include <string>
+#include <vector>
+#include <algorithm>
+
 #include "Enemy.h"
+#include "PocketItem.h"
+#include "ConstValues.h"
+#include "Random.h"
 class Player
 {
 public:
@@ -8,27 +14,34 @@ public:
 	int damage;
 	int critRate;
 	int armorClass;
+	PocketItem inventory[3];
 
-	Player() {
-		this->health = 100;
-		this->damage = 15;
-		this->critRate = 10;
-		this->armorClass = 5;
+	Player() :
+		health(ConstValues::Player::Starting::HEALTH),
+		damage(ConstValues::Player::Starting::DAMAGE),
+		critRate(ConstValues::Player::Starting::CRIT_RATE),
+		armorClass(ConstValues::Player::Starting::ARMOR_CLASS),
+		inventory{
+			PocketItem{ ConstValues::PocketItems::Bomb::NAME, "Deals " + std::to_string(ConstValues::PocketItems::Bomb::DAMAGE) + " DMG to a selected enemy." },
+			PocketItem{ ConstValues::PocketItems::Shield::NAME, "Increases armor class by " + std::to_string(ConstValues::PocketItems::Shield::ARMOR_CLASS_BONUS) + "." },
+			PocketItem{ ConstValues::PocketItems::HealthPotion::NAME, "Heals the player for " + std::to_string(ConstValues::PocketItems::HealthPotion::HEAL_AMOUNT) + " HP." }
+		}
+	{
 	}
 
 	std::string AttackEnemy(Enemy& enemy) {
 		int trueDamage = damage * (1 - enemy.physicalReduction);
 
-		bool isCritical = rand() % 100 + 1 >= critRate;
+		bool isCritical = Random::randomRange(1, 100) >= critRate;
 		if (isCritical) {
 			trueDamage *= 2;
 		}
-		
+
 		return (isCritical ? "Critical hit! " : "") + enemy.ReduceHealth(trueDamage);
 	}
 
 	std::string TakeDamageFromEnemy(Enemy& enemy) {
-		bool isHit = rand() % 100 + 1 + enemy.toHitBonus >= armorClass;
+		bool isHit = Random::randomRange(1, 100) + enemy.toHitBonus >= armorClass;
 
 		if (isHit) {
 			health -= enemy.damage;

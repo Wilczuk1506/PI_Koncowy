@@ -4,16 +4,16 @@
 
 class Event {
 private:
-    std::vector<std::function<void()>> listeners;
+	std::vector<std::function<void()>> listeners;
 
 public:
-    void AddListener(std::function<void()> listener) {
-        listeners.push_back(listener);
-    }
+	void AddListener(std::function<void()> listener) {
+		listeners.push_back(listener);
+	}
 
-    void Invoke() {
-        for (auto& listener : listeners) {
-            listener();
-        }
-    }
+	void Invoke() {
+		for (auto& listener : listeners) {
+			listener();
+		}
+	}
 };

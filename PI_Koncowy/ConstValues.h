@@ -1,0 +1,33 @@
+#pragma once
+#include <string>
+class ConstValues
+{
+public:
+	struct Player {
+		struct Starting {
+			inline static const int HEALTH = 100;
+			inline static const int DAMAGE = 15;
+			inline static const int CRIT_RATE = 10; //podawany w procentach nie po przecinku
+			inline static const int ARMOR_CLASS = 5;
+		};
+		struct Max {
+			inline static const int CRIT_RATE = 100;
+			inline static const int ARMOR_CLASS = 100;
+		};
+	};
+	struct PocketItems {
+		struct Bomb {
+			inline static const std::string NAME = "Bomb";
+			inline static const int DAMAGE = 20;
+		};
+		struct Shield {//AC ma wartości od 0 do 100
+			inline static const std::string NAME = "Shield";
+			inline static const int ARMOR_CLASS_BONUS = 60;
+		};
+		struct HealthPotion {
+			inline static const std::string NAME = "Health Potion";
+			inline static const int HEAL_AMOUNT = 10;
+		};
+	};
+};
+

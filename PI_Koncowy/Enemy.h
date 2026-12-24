@@ -3,7 +3,7 @@
 class Enemy
 {
 public:
-	inline static int counter = 0;	
+	inline static int counter = 0;
 	std::string name;
 	int health;
 	int damage;
@@ -11,14 +11,14 @@ public:
 	int toHitBonus;
 	int id;
 
-	Enemy(std::string name, int health, int damage, float physicalReduction, int toHitBonus) {
-		counter++;
-		this->name = name;
-		this->health = health;
-		this->damage = damage;
-		this->physicalReduction = physicalReduction;
-		this->toHitBonus = toHitBonus;
-		this->id = counter;
+	Enemy(std::string name, int health, int damage, float physicalReduction, int toHitBonus) :
+		name(name),
+		health(health),
+		damage(damage),
+		physicalReduction(physicalReduction),
+		toHitBonus(toHitBonus),
+		id(++counter)
+	{
 	}
 
 	std::string ReduceHealth(int damage) {
@@ -32,6 +32,6 @@ public:
 		return name + " has taken " + std::to_string(damage) + " damage!";
 	}
 
-	
+
 };
 
