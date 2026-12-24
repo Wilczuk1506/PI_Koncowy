@@ -10,6 +10,7 @@ public:
 	float physicalReduction;
 	int toHitBonus;
 	int id;
+	bool isAlive = true;
 
 	Enemy(std::string name, int health, int damage, float physicalReduction, int toHitBonus) :
 		name(name),
@@ -25,6 +26,8 @@ public:
 		health -= damage;
 
 		if (health <= 0) {
+			health = 0;
+			isAlive = false;
 			//będzie musiał zostać dodany listener na to miejsce w Liście enemy w pokoju, który chowa przeciwnika po tym jak został pokonany
 			return name + " has been defeated!";
 		}

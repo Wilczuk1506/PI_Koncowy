@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 #include "Enemy.h"
 #include "PocketItem.h"
@@ -30,9 +31,11 @@ public:
 	}
 
 	std::string AttackEnemy(Enemy& enemy) {
-		int trueDamage = static_cast<int>(damage * (1 - enemy.physicalReduction));
+		int damageDeviationBonus = std::pow(damage, 0.25f);
 
-		bool isCritical = Random::randomRange(1, 100) >= critRate;
+		int trueDamage = static_cast<int>((damage + Random::randomRange(-damageDeviationBonus, damageDeviationBonus)) * (1 - enemy.physicalReduction));
+
+		bool isCritical = Random::randomRange(1, 100) <= critRate;
 		if (isCritical) {
 			trueDamage *= 2;
 		}
@@ -44,8 +47,11 @@ public:
 		bool isHit = Random::randomRange(1, 100) + enemy.toHitBonus >= armorClass;
 
 		if (isHit) {
-			health -= enemy.damage;
-			return enemy.name + " hits you for " + std::to_string(enemy.damage) + " damage!";
+			int damageDeviationBonus = std::pow(enemy.damage, 0.25f);
+			int trueDamage = enemy.damage - Random::randomRange(-damageDeviationBonus, damageDeviationBonus);
+
+			health -= trueDamage;
+			return enemy.name + " hits you for " + std::to_string(trueDamage) + " damage!";
 		}
 
 		return enemy.name + " missed!";

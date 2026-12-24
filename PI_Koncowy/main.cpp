@@ -33,6 +33,8 @@ void Print(auto cos) {
 
 int main()
 {
+	srand(time(NULL));
+
 	//PrepareConsole();
 	Player player;
 	Room room{3};
@@ -54,8 +56,18 @@ int main()
 
 	*/
 
+	int chosenEnemy;
 	while (room.isInCombat) {
+		std::cin >> chosenEnemy;
 
+		Print(player.AttackEnemy(room.enemies[chosenEnemy]));
+
+		for (Enemy enemy : room.enemies) {
+			if (enemy.isAlive) {
+				Print(player.TakeDamageFromEnemy(enemy));
+			}
+		}
+		room.RemoveDeadEnemies();
 	}
 
 
