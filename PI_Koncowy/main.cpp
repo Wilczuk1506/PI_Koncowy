@@ -48,7 +48,10 @@ int main()
 
 	Print(player.armorClass);
 	/*
-	dobra, tworzony jest pokój, rozmiar pokoju może być dany jako ilośc przeciwników
+	Teraz będzie pora na zrobienie tur w combacie, czyli, pętla while wszyscy przeciwnicy żyją, wpierw atakuje gracz, potem pętla przez pozostałych przeciwników, w kółko i w kółko, 
+	jak wszyscy umrą, zrobić jakiś handle że zakończyć comabat, ale chyba na to za wcześnie
+	potem żeby to gracz musiał klikać funkcje napierdalania, z możliwością wyboru komu jebniesz
+
 	*/
 
 
