@@ -10,7 +10,7 @@ public:
 	};
 	struct Player {
 		struct Starting {
-			inline static const int HEALTH = 100;
+			inline static const int MAX_HEALTH = 100;
 			inline static const int DAMAGE = 40;
 			inline static const int CRIT_RATE = 10; //podawany w procentach nie po przecinku
 			inline static const int ARMOR_CLASS = 5;

@@ -10,29 +10,20 @@
 #include "Random.h"
 #include "GameManager.h"
 
-
 class Player
 {
 public:
-	int health;
-	int damage;
-	int critRate;
-	int armorClass;
-	PocketItem inventory[3];
+	int maxHP = ConstValues::Player::Starting::MAX_HEALTH;
+	int health = ConstValues::Player::Starting::MAX_HEALTH;
+	int damage = ConstValues::Player::Starting::DAMAGE;
+	int critRate = ConstValues::Player::Starting::CRIT_RATE;
+	int armorClass = ConstValues::Player::Starting::ARMOR_CLASS;
+	PocketItem inventory[3]{
+		PocketItem{ ConstValues::PocketItems::Bomb::NAME, "Deals " + std::to_string(ConstValues::PocketItems::Bomb::DAMAGE) + " DMG to a selected enemy." },
+		PocketItem{ ConstValues::PocketItems::Shield::NAME, "Increases armor class by " + std::to_string(ConstValues::PocketItems::Shield::ARMOR_CLASS_BONUS) + "." },
+		PocketItem{ ConstValues::PocketItems::HealthPotion::NAME, "Heals the player for " + std::to_string(ConstValues::PocketItems::HealthPotion::HEAL_AMOUNT) + " HP." } 
+	};
 	int bonusAC = 0;
-
-	Player() :
-		health(ConstValues::Player::Starting::HEALTH),
-		damage(ConstValues::Player::Starting::DAMAGE),
-		critRate(ConstValues::Player::Starting::CRIT_RATE),
-		armorClass(ConstValues::Player::Starting::ARMOR_CLASS),
-		inventory{
-			PocketItem{ ConstValues::PocketItems::Bomb::NAME, "Deals " + std::to_string(ConstValues::PocketItems::Bomb::DAMAGE) + " DMG to a selected enemy." },
-			PocketItem{ ConstValues::PocketItems::Shield::NAME, "Increases armor class by " + std::to_string(ConstValues::PocketItems::Shield::ARMOR_CLASS_BONUS) + "." },
-			PocketItem{ ConstValues::PocketItems::HealthPotion::NAME, "Heals the player for " + std::to_string(ConstValues::PocketItems::HealthPotion::HEAL_AMOUNT) + " HP." }
-		}
-	{
-	}
 
 	void AttackEnemy(Enemy& enemy) {
 		int damageDeviationBonus = static_cast<int>(std::pow(damage, 0.25f));
@@ -65,6 +56,9 @@ public:
 
 	void Heal(int amount) {
 		this->health += amount;
+		if (this->health > this->maxHP) {
+			this->health = this->maxHP;
+		}
 		GameManager::Instance().ChangeMessage("Restored " + std::to_string(amount) + " HP!");
 	}
 
@@ -109,4 +103,3 @@ public:
 		}
 	}
 };
-

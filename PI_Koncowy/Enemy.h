@@ -40,7 +40,4 @@ public:
 
 		GameManager::Instance().ChangeMessage(critMsg + name + " has taken " + std::to_string(damage) + " damage!");
 	}
-
-
 };
-

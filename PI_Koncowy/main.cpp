@@ -40,19 +40,17 @@ void ShowMessage() {
 	GameManager::Instance().message = "";
 }
 
-int main()
-{
+void Start() {
 	srand(static_cast<int>(time(NULL)));
 
+	GameManager::Instance().events.OnMessageChanged.AddListener([] {ShowMessage();});
+}
+
+int main()
+{
 	Player player;
 
-	GameManager::Instance().events.OnMessageChanged.AddListener([] {ShowMessage();});
-
 	//PrepareConsole();
-
-	EnemyRoom room;
-	
-	player.useItem("Health Potion");
 
 	while (true) {
 		Floor CurrentFloor;

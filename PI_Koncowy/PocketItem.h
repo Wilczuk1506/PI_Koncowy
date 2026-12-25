@@ -13,8 +13,4 @@ public:
         quantity(0)
     {
     }
-
-    void UseItem() {
-
-    }
 };
