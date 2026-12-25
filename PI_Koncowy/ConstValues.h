@@ -3,6 +3,11 @@
 class ConstValues
 {
 public:
+	struct Floor {
+		struct Starting {
+			inline static const int SIZE = 5;
+		};
+	};
 	struct Player {
 		struct Starting {
 			inline static const int HEALTH = 100;

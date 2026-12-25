@@ -33,9 +33,8 @@ void Print(auto cos) {
 }
 
 void ShowMessage() {
-	Print(GameManager::Instance().bonusMessage + GameManager::Instance().message); 
+	Print(GameManager::Instance().message);
 	std::this_thread::sleep_for(std::chrono::milliseconds(500));
-	GameManager::Instance().bonusMessage = "";
 	GameManager::Instance().message = "";
 }
 
@@ -48,16 +47,9 @@ int main()
 
 	//PrepareConsole();
 	Player player;
-	Room room{2};
+	EnemyRoom room{ 2 };
 
-	/*
-	Teraz będzie pora na zrobienie tur w combacie, czyli, pętla while wszyscy przeciwnicy żyją, wpierw atakuje gracz, potem pętla przez pozostałych przeciwników, w kółko i w kółko, 
-	jak wszyscy umrą, zrobić jakiś handle że zakończyć comabat, ale chyba na to za wcześnie
-	potem żeby to gracz musiał klikać funkcje napierdalania, z możliwością wyboru komu jebniesz
-
-	*/
-
-	//teraz zrobimy wyświetlanie info o przeciniwku jako sidequest
+	//dzisiaj przygotowałem państwu, a w sumie to jeszcze nie, pomysł: gra będzie w while(true) - duh, w środku będzie nowo tworzenie pięter, a w nich pętle przez pokoje
 
 	int chosenEnemy;
 	while (room.isInCombat) {

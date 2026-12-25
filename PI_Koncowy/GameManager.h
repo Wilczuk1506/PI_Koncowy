@@ -12,7 +12,6 @@ class GameManager
 public:
     Events events;
     std::string message = "";
-    std::string bonusMessage = "";
 
     void ChangeMessage(std::string newMessage) {
         this->message = newMessage;
