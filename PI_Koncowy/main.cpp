@@ -34,20 +34,31 @@ void Print(auto cos) {
 	std::cout << cos << std::endl;
 }
 
-void ShowMessage() {
-	Print(GameManager::Instance().message);
+void ShowMessage(std::string message) {
+	Print(message);
 	std::this_thread::sleep_for(std::chrono::seconds(1));
-	GameManager::Instance().message = "";
 }
 
 void Start() {
 	srand(static_cast<int>(time(NULL)));
 
-	GameManager::Instance().events.OnMessageChanged.AddListener([] {ShowMessage();});
+	GameManager::Instance().events.OnMessageChanged.AddListener(
+		[](const std::string& message) {
+			ShowMessage(message);
+		}
+	);
+
+	GameManager::Instance().events.OnEnemyDefeated.AddListener(
+		[](Enemy& enemy) {
+
+		}
+	);
 }
 
 int main()
 {
+	Start();
+
 	Player player;
 
 	//PrepareConsole();

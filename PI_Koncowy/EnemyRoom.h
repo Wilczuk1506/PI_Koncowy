@@ -22,11 +22,10 @@ public:
 
 	EnemyRoom() {
 		int roomSize = Random::randomRange(1, 3);
+		enemies.reserve(roomSize);
 
 		for (int i = 0; i < roomSize; i++) {
-			Enemy enemy = Random::enemy();
-
-			enemies.push_back(enemy);
+			enemies.push_back(Random::enemy());
 			roomRewardPocketItemNames.push_back(Random::pocketItemName());
 		}
 	}
@@ -37,14 +36,13 @@ public:
 		}
 	}
 
-	void RemoveDeadEnemies() {
-		for (Enemy& _ : enemies) {
-			std::erase_if(enemies, [](const Enemy& enemy) {
-				return !enemy.isAlive;
-				});
-		}
-		if (enemies.size() == 0) {
-			isInCombat = false;
-		}
+	void UpdateCombatState() {
+		isInCombat = std::any_of(
+			enemies.begin(),
+			enemies.end(),
+			[](const Enemy& enemy) {
+				return enemy.isAlive;
+			}
+		);
 	}
 };

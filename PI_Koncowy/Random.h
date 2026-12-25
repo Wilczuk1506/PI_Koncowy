@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <random>
 
 #include "Enemy.h"
 #include "ConstValues.h"
@@ -17,12 +18,16 @@ public:
 	}
 
 	static int randomRange(int min, int max) {
-		return rand() % (max - min + 1) + min;
+		static std::mt19937 gen(std::random_device{}());
+
+		std::uniform_int_distribution<int> dist(min, max);
+
+		return dist(gen);
 	}
 
 	static std::string pocketItemName() {
-		std::string items[3] = { ConstValues::PocketItems::Bomb::NAME, ConstValues::PocketItems::Shield::NAME, ConstValues::PocketItems::HealthPotion::NAME};
-		return items[randomRange(0, 2)];
+		static const std::string items[] = { ConstValues::PocketItems::Bomb::NAME, ConstValues::PocketItems::Shield::NAME, ConstValues::PocketItems::HealthPotion::NAME};
+		return items[randomRange(0, std::size(items) - 1)];
 	}
 };
 

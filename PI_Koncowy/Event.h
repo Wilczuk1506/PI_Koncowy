@@ -1,19 +1,26 @@
 #pragma once
+
 #include <vector>
 #include <functional>
+#include <utility>
 
+template<typename... Args>
 class Event {
 private:
-	std::vector<std::function<void()>> listeners;
+    std::vector<std::function<void(Args...)>> listeners;
 
 public:
-	void AddListener(std::function<void()> listener) {
-		listeners.push_back(listener);
-	}
+    void AddListener(std::function<void(Args...)> listener) {
+        listeners.push_back(std::move(listener));
+    }
 
-	void Invoke() {
-		for (auto& listener : listeners) {
-			listener();
-		}
-	}
+    void Invoke(Args... args) {
+        for (auto& listener : listeners) {
+            listener(args...);
+        }
+    }
+
+    void ClearListeners() {
+        listeners.clear();
+    }
 };

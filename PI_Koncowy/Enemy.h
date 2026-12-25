@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <utility>
 
 #include "GameManager.h"
 
@@ -26,15 +27,19 @@ public:
 	}
 
 	void ReduceHealth(int damage, bool isCritical) {
-		health -= damage;
+		if (!isAlive || damage <= 0)
+			return;
 
-		std::string critMsg = isCritical ? "Critical hit! " : "";
+		this->health = (std::max)(0, this->health - damage);
 
-		if (health <= 0) {
-			health = 0;
+		const std::string critMsg = isCritical ? "Critical hit! " : "";
+
+		if (health == 0 && isAlive) {
 			isAlive = false;
 			//będzie musiał zostać dodany listener na to miejsce w Liście enemy w pokoju, który chowa przeciwnika po tym jak został pokonany
 			GameManager::Instance().ChangeMessage(critMsg + name + " has been defeated!");
+
+			GameManager::Instance().events.OnEnemyDefeated.Invoke(*this);
 			return;
 		}
 

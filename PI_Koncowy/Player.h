@@ -71,8 +71,8 @@ public:
 		this->bonusAC = 0;
 	}
 
-	void AddPocketItemByName(std::string item) {
-		for (PocketItem pItem : inventory) {
+	void AddPocketItemByName(const std::string& item) {
+		for (PocketItem& pItem : inventory) {
 			if (pItem.name == item) {
 				pItem.quantity++;
 				GameManager::Instance().ChangeMessage(item + " was added to inventory!");
@@ -82,10 +82,11 @@ public:
 	}
 
 	void useItem(std::string itemName, Enemy* targetEnemy = nullptr ) {
-		if (itemName == ConstValues::PocketItems::HealthPotion::NAME) {
-			GameManager::Instance().ChangeMessage("Used " + itemName + "!");
-			this->Heal(ConstValues::PocketItems::HealthPotion::HEAL_AMOUNT);
-			this->inventory[2].quantity -= 1;
+		if (itemName == ConstValues::PocketItems::Bomb::NAME) {
+			GameManager::Instance().ChangeMessage("Used " + itemName + " on " + targetEnemy->name + "!");
+			targetEnemy->ReduceHealth(ConstValues::PocketItems::Bomb::DAMAGE, false);
+			this->inventory[0].quantity -= 1;
+
 			return;
 		}
 		if (itemName == ConstValues::PocketItems::Shield::NAME) {
@@ -94,11 +95,10 @@ public:
 
 			return;
 		}
-		if (itemName == ConstValues::PocketItems::Bomb::NAME) {
-			GameManager::Instance().ChangeMessage("Used " + itemName + " on " + targetEnemy->name + "!");
-			targetEnemy->ReduceHealth(ConstValues::PocketItems::Bomb::DAMAGE, false);
-			this->inventory[0].quantity -= 1;
-
+		if (itemName == ConstValues::PocketItems::HealthPotion::NAME) {
+			GameManager::Instance().ChangeMessage("Used " + itemName + "!");
+			this->Heal(ConstValues::PocketItems::HealthPotion::HEAL_AMOUNT);
+			this->inventory[2].quantity -= 1;
 			return;
 		}
 	}

@@ -1,25 +1,27 @@
 #pragma once
+
 #include <string>
+#include <utility>
 
 #include "Event.h"
+
+class Enemy;
+
 class Events {
 public:
-    Event OnMessageChanged;
+    Event<const std::string&> OnMessageChanged;
+    Event<Enemy&> OnEnemyDefeated;
 };
 
-class GameManager
-{
+class GameManager {
 public:
     Events events;
-    std::string message = "";
 
-    void ChangeMessage(std::string newMessage) {
-        this->message = newMessage;
-        events.OnMessageChanged.Invoke();
+    void ChangeMessage(std::string message) {
+        events.OnMessageChanged.Invoke(message);
     }
 
-    static GameManager& Instance()
-    {
+    static GameManager& Instance() {
         static GameManager instance;
         return instance;
     }
@@ -28,5 +30,5 @@ public:
     GameManager& operator=(const GameManager&) = delete;
 
 private:
-    GameManager() {}
+    GameManager() = default;
 };
