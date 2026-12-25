@@ -139,10 +139,13 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BossRoom.cpp" />
     <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="EnemyRoom.cpp" />
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="GameManager.cpp" />
+    <ClCompile Include="ItemRoom.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PocketItem.cpp" />
@@ -154,10 +157,13 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BossRoom.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="EnemyRoom.h" />
     <ClInclude Include="Event.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="GameManager.h" />
+    <ClInclude Include="ItemRoom.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PocketItem.h" />
     <ClInclude Include="Random.h" />
