@@ -12,12 +12,12 @@ public:
     int currentRoom = 0;
 
     Floor() {
-        currentFloor++;
         GenerateFloorPlan(ConstValues::Floor::Starting::SIZE + currentFloor);
+        currentFloor++;
     }
 
     void GenerateFloorPlan(int roomCount) {
-        int itemRoomCount = std::max(1, (roomCount - 1) / 5);
+        int itemRoomCount = (std::max)(1, (roomCount - 1) / 5);
         int enemyRoomCount = roomCount - itemRoomCount - 1;
 
         int gaps = itemRoomCount + 1;

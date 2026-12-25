@@ -12,13 +12,13 @@ public:
 
 class ItemRoom : public Room {
 	void EnterRoom() override {
-
+		GameManager::Instance().ChangeMessage("ItemRoom");
 	}
 };
 
 class BossRoom : public Room {
 	void EnterRoom() override {
-
+		GameManager::Instance().ChangeMessage("BossRoom");
 	}
 };
 
@@ -30,7 +30,7 @@ public:
 	bool isInCombat = true;
 
 	void EnterRoom() override {
-
+		GameManager::Instance().ChangeMessage("EnemyRoom");
 	}
 
 	//Invoke wykonuje sie przy smierci enemy, 
@@ -38,7 +38,9 @@ public:
 	//będzie trzeba dodać jeszcze jakiś balans ale póki co to jebać
 	//Doda się template'y pokoi gdzie parametrem tworzenia pokoju będzie difficulty wywodzące się z piętra, i potem tam będą losowani przeciwnicy, w tym bossy,
 	//co 3 piętra difficulty w górę, bossowie nie powinni sie powtarzać, ale kto mnie powstrzyma
-	EnemyRoom(int roomSize) {
+	EnemyRoom() {
+		int roomSize = Random::randomRange(1, 3);
+
 		for (int i = 0; i < roomSize; i++) {
 			Enemy enemy = Random::enemy();
 

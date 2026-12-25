@@ -9,6 +9,7 @@
 #include "Event.h"
 #include "Room.h"
 #include "GameManager.h"
+#include "Floor.h"
 
 void PrepareConsole() {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -47,7 +48,21 @@ int main()
 
 	//PrepareConsole();
 	Player player;
-	EnemyRoom room{ 2 };
+
+	while (true) {
+		Floor CurrentFloor;
+		for (const auto& room : CurrentFloor.floorPlan) {
+			room->EnterRoom();
+		}
+		break;
+	}
+
+
+
+
+
+
+	EnemyRoom room;
 
 	//dzisiaj przygotowałem państwu, a w sumie to jeszcze nie, pomysł: gra będzie w while(true) - duh, w środku będzie nowo tworzenie pięter, a w nich pętle przez pokoje
 
