@@ -5,6 +5,7 @@
 #include "Room.h"
 #include "Enemy.h"
 #include "Random.h"
+#include "Player.h"
 class EnemyRoom : public Room
 {
 public:
@@ -31,6 +32,12 @@ public:
 
 			enemies.push_back(enemy);
 			roomRewardPocketItemNames.push_back(Random::pocketItemName());
+		}
+	}
+
+	void GrantRoomRewards(Player& player) {
+		for (std::string itemName : roomRewardPocketItemNames) {
+			player.AddPocketItemByName(itemName);
 		}
 	}
 

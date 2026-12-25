@@ -34,7 +34,7 @@ public:
 	}
 
 	void AttackEnemy(Enemy& enemy) {
-		int damageDeviationBonus = std::pow(damage, 0.25f);
+		int damageDeviationBonus = static_cast<int>(std::pow(damage, 0.25f));
 
 		int trueDamage = static_cast<int>((damage + Random::randomRange(-damageDeviationBonus, damageDeviationBonus)) * (1 - enemy.physicalReduction));
 
@@ -50,7 +50,7 @@ public:
 		bool isHit = Random::randomRange(1, 100) + enemy.toHitBonus >= armorClass;
 
 		if (isHit) {
-			int damageDeviationBonus = std::pow(enemy.damage, 0.25f);
+			int damageDeviationBonus = static_cast<int>(std::pow(enemy.damage, 0.25f));
 
 			int trueDamage = enemy.damage - Random::randomRange(-damageDeviationBonus, damageDeviationBonus);
 

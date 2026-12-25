@@ -4,6 +4,9 @@
 #include <memory>
 
 #include "Room.h"
+#include "BossRoom.h"
+#include "EnemyRoom.h"
+#include "ItemRoom.h"
 #include "ConstValues.h"
 class Floor {
 public:
@@ -38,7 +41,7 @@ public:
                 );
             }
 
-            // Generowanie specjalnych pokoi
+            // Generowanie pokoi z itemami
             if (i < itemRoomCount) {
                 floorPlan.push_back(
                     std::make_unique<ItemRoom>()

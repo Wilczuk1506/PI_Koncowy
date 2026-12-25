@@ -35,58 +35,28 @@ void Print(auto cos) {
 
 void ShowMessage() {
 	Print(GameManager::Instance().message);
-	std::this_thread::sleep_for(std::chrono::milliseconds(500));
+	std::this_thread::sleep_for(std::chrono::seconds(1));
 	GameManager::Instance().message = "";
 }
 
 int main()
 {
-	srand(time(NULL));
+	srand(static_cast<int>(time(NULL)));
 
 
 	GameManager::Instance().events.OnMessageChanged.AddListener([] {ShowMessage();});
 
 	//PrepareConsole();
-	Player player;
 
 	while (true) {
 		Floor CurrentFloor;
 		for (const auto& room : CurrentFloor.floorPlan) {
 			room->EnterRoom();
+
 		}
+
 		break;
 	}
 
-
-
-
-
-
-	EnemyRoom room;
-
-	//dzisiaj przygotowałem państwu, a w sumie to jeszcze nie, pomysł: gra będzie w while(true) - duh, w środku będzie nowo tworzenie pięter, a w nich pętle przez pokoje
-
-	int chosenEnemy;
-	while (room.isInCombat) {
-		std::cin >> chosenEnemy;
-
-		player.AttackEnemy(room.enemies[chosenEnemy - 1]);
-
-		for (Enemy enemy : room.enemies) {
-			if (enemy.isAlive) {
-				player.TakeDamageFromEnemy(enemy);
-			}
-		}
-		room.RemoveDeadEnemies();
-	}
-	for (std::string itemName : room.roomRewardPocketItemNames) {
-		player.AddPocketItemByName(itemName);
-	}
-
-
-
-
-
 	return 0;
 }
-

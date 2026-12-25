@@ -3,7 +3,6 @@
 
 #include "GameManager.h"
 
-
 class Enemy
 {
 public:
