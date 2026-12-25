@@ -19,11 +19,7 @@ public:
 	void LeaveRoom() override {
 		GameManager::Instance().ChangeMessage("Left EnemyRoom");
 	}
-	//Invoke wykonuje sie przy smierci enemy, 
 
-	//będzie trzeba dodać jeszcze jakiś balans ale póki co to jebać
-	//Doda się template'y pokoi gdzie parametrem tworzenia pokoju będzie difficulty wywodzące się z piętra, i potem tam będą losowani przeciwnicy, w tym bossy,
-	//co 3 piętra difficulty w górę, bossowie nie powinni sie powtarzać, ale kto mnie powstrzyma
 	EnemyRoom() {
 		int roomSize = Random::randomRange(1, 3);
 

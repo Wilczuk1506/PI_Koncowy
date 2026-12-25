@@ -10,6 +10,7 @@
 #include "Room.h"
 #include "GameManager.h"
 #include "Floor.h"
+#include "EnemyRoom.h"
 
 void PrepareConsole() {
 	HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -43,10 +44,15 @@ int main()
 {
 	srand(static_cast<int>(time(NULL)));
 
+	Player player;
 
 	GameManager::Instance().events.OnMessageChanged.AddListener([] {ShowMessage();});
 
 	//PrepareConsole();
+
+	EnemyRoom room;
+	
+	player.useItem("Health Potion");
 
 	while (true) {
 		Floor CurrentFloor;

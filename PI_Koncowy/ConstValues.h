@@ -23,7 +23,7 @@ public:
 	struct PocketItems {
 		struct Bomb {
 			inline static const std::string NAME = "Bomb";
-			inline static const int DAMAGE = 20;
+			inline static const int DAMAGE = 30;
 		};
 		struct Shield {//AC ma wartości od 0 do 100
 			inline static const std::string NAME = "Shield";
@@ -31,7 +31,7 @@ public:
 		};
 		struct HealthPotion {
 			inline static const std::string NAME = "Health Potion";
-			inline static const int HEAL_AMOUNT = 10;
+			inline static const int HEAL_AMOUNT = 50;
 		};
 	};
 };
