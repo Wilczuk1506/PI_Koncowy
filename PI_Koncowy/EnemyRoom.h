@@ -25,7 +25,7 @@ public:
 		enemies.reserve(roomSize);
 
 		for (int i = 0; i < roomSize; i++) {
-			enemies.push_back(Random::enemy(1));
+			enemies.push_back(Random::enemy(GameManager::Instance().currentFloor));
 			roomRewardPocketItemNames.push_back(Random::pocketItemName());
 		}
 	}

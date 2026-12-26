@@ -55,7 +55,7 @@ void Start() {
 
 int main()
 {
-	//TODO: dodać zbalansowane losowanie statystyk dla przeciwników
+	//TODO: przedmioty pasywne
 
 	Start();
 

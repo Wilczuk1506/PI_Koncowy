@@ -3,6 +3,14 @@
 class ConstValues
 {
 public:
+	struct Passive {
+		struct BaseStats {
+			inline static const int MAX_HP = 10;
+			inline static const int DAMAGE = 3;
+			inline static const int CRIT_RATE = 2;
+			inline static const int ARMOR_CLASS = 5;
+		};
+	};
 	struct Floor {
 		struct Starting {
 			inline static const int SIZE = 5;

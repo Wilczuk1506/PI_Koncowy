@@ -7,6 +7,7 @@
 
 #include "Enemy.h"
 #include "ConstValues.h"
+#include "PassiveItem.h"
 class Random
 {
 private:
@@ -36,8 +37,33 @@ private:
 	inline static std::mt19937 gen{ std::random_device{}() };
 
 public:
-	inline static int counter = 0;
+	static PassiveItem passiveItem(int level) {
+		static int counter = 0;
+
+		int stats[] { 
+			ConstValues::Passive::BaseStats::MAX_HP, 
+			ConstValues::Passive::BaseStats::DAMAGE,
+			ConstValues::Passive::BaseStats::CRIT_RATE,
+			ConstValues::Passive::BaseStats::ARMOR_CLASS
+		};
+
+		int statsAmount = std::size(stats);
+		int randomStatIndex = randomRange(0, statsAmount - 1);
+
+		for (int i = 0; i < statsAmount - 1; i++) {
+			if (randomStatIndex == i) {
+				stats[i] *= level;
+			}
+			else {
+				stats[i] *= 0;
+			}
+		}
+
+		return PassiveItem{"Item " + std::to_string(++counter), stats[0], stats[1], stats[2], stats[3]};
+	}
+
 	static Enemy enemy(int level) {
+		static int counter = 0;
 
 		EnemyType enemyType = randomEnemyType();
 		EnemyModifiers enemyModifiers = getEnemyModifiers(enemyType);
