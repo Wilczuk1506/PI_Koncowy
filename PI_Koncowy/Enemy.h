@@ -4,25 +4,33 @@
 
 #include "GameManager.h"
 
+enum class EnemyType {
+	Balanced,
+	Tank, //jeżeli żyje reszta przeciwników ma bonus do Resistów z 0.2 brzmi git
+	Berserker, //im ma mniej hp tym więcej ma dmg
+	Swift //zawsze zaczyna pierwszy
+};
+
 class Enemy
 {
 public:
-	inline static int counter = 0;
 	std::string name;
 	int health;
 	int damage;
-	float physicalReduction;
+	float physicalResistance;
+	float magicResistance;
 	int toHitBonus;
-	int id;
 	bool isAlive = true;
+	EnemyType enemyType;
 
-	Enemy(std::string name, int health, int damage, float physicalReduction, int toHitBonus) :
+	Enemy(EnemyType enemyType, std::string name, int health, int damage, float physicalResistance, float magicResistance, int toHitBonus) :
+		enemyType(enemyType),
 		name(name),
 		health(health),
 		damage(damage),
-		physicalReduction(physicalReduction),
-		toHitBonus(toHitBonus),
-		id(++counter)
+		physicalResistance(physicalResistance),
+		magicResistance(magicResistance),
+		toHitBonus(toHitBonus)
 	{
 	}
 
@@ -44,5 +52,26 @@ public:
 		}
 
 		GameManager::Instance().ChangeMessage(critMsg + name + " has taken " + std::to_string(damage) + " damage!");
+	}
+
+	std::string GetTypeAsString() {
+		switch (this->enemyType) {
+		case EnemyType::Tank:
+			return "Tank";
+			break;
+		case EnemyType::Swift:
+			return "Swift";
+			break;
+		case EnemyType::Berserker:
+			return "Berserker";
+			break;
+		default:
+			return "Just a normal dude";
+			break;
+		}
+	}
+
+	std::string Description() {
+		return "=========================\nType: " + this->GetTypeAsString() + "\nName: " + this->name + "\nHeakth : " + std::to_string(this->health) + "\nDamage : " + std::to_string(this->damage) + "\nP Res : " + std::to_string(this->physicalResistance) + "\nM Res : " + std::to_string(this->magicResistance) + "\nToHitBonus : " + std::to_string(this->toHitBonus);
 	}
 };

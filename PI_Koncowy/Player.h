@@ -28,7 +28,7 @@ public:
 	void AttackEnemy(Enemy& enemy) {
 		int damageDeviationBonus = static_cast<int>(std::pow(damage, 0.25f));
 
-		int trueDamage = static_cast<int>((damage + Random::randomRange(-damageDeviationBonus, damageDeviationBonus)) * (1 - enemy.physicalReduction));
+		int trueDamage = static_cast<int>((damage + Random::randomRange(-damageDeviationBonus, damageDeviationBonus)) * (1 - enemy.physicalResistance));
 
 		bool isCritical = Random::randomRange(1, 100) <= critRate;
 		if (isCritical) {

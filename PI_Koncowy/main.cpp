@@ -9,6 +9,7 @@
 #include "Room.h"
 #include "GameManager.h"
 #include "Floor.h"
+#include "Random.h"
 #include "EnemyRoom.h"
 
 void PrepareConsole() {
@@ -35,7 +36,7 @@ void Print(auto cos) {
 
 void ShowMessage(std::string message) {
 	Print(message);
-	std::this_thread::sleep_for(std::chrono::seconds(1));
+	std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 void Start() {
@@ -58,11 +59,16 @@ int main()
 
 	Start();
 
+	for (int i = 1; i < 20; i++) {
+		ShowMessage(Random::enemy(i).Description());
+		ShowMessage(Random::enemy(i).Description());
+		ShowMessage(Random::enemy(i).Description());
+	}
 	Player player;
 
 	//PrepareConsole();
 
-	while (true) {
+	/*while (true) {
 		Floor CurrentFloor;
 		for (const auto& room : CurrentFloor.floorPlan) {
 			room->EnterRoom();
@@ -70,7 +76,7 @@ int main()
 		}
 
 		break;
-	}
+	}*/
 
 	return 0;
 }
