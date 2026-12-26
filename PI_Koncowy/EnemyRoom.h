@@ -9,7 +9,8 @@
 class EnemyRoom : public Room
 {
 public:
-	std::vector<Enemy> enemies;
+	std::vector<Enemy> enemies; //do przechowywania i wyświetlania przeciwników
+	std::vector<int> turnOrder; //odpowiedzialne za turnOrder
 	std::vector<std::string> roomRewardPocketItemNames;
 	bool isInCombat = true;
 
@@ -18,6 +19,31 @@ public:
 	}
 	void LeaveRoom() override {
 		GameManager::Instance().ChangeMessage("Left EnemyRoom");
+	}
+
+	void ApplyEnemyTypes() {
+		//ustawianie swifta jako pierwszego w kolejce
+		for (int i = 0; i < static_cast<int>(enemies.size()); i++) {
+			if (enemies[i].enemyType == EnemyType::Swift) {
+				turnOrder.push_back(i);
+			}
+			//Tankowanie tanków
+			if (enemies[i].enemyType == EnemyType::Tank) {
+				for (int j = 0; j < static_cast<int>(enemies.size()); j++) {
+					if (i != j) {
+						enemies[i].physicalResistance += 0.2f;
+					}
+				}
+			}
+		}
+		for (int i = 0; i < static_cast<int>(enemies.size()); i++) {
+
+			if (enemies[i].enemyType != EnemyType::Swift) {
+				turnOrder.push_back(i);
+			}
+		}
+
+		
 	}
 
 	EnemyRoom() {

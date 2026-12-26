@@ -56,6 +56,7 @@ void Start() {
 int main()
 {
 	//TODO: przedmioty pasywne
+	//Playera można jebnać jako singleton
 
 	Start();
 

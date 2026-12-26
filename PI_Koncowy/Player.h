@@ -9,6 +9,7 @@
 #include "ConstValues.h"
 #include "Random.h"
 #include "GameManager.h"
+#include "PassiveItem.h"
 
 class Player
 {
@@ -101,5 +102,14 @@ public:
 			this->inventory[2].quantity -= 1;
 			return;
 		}
+	}
+
+	void AddPassiveItem(PassiveItem& item) {
+		GameManager::Instance().ChangeMessage("Picked up " + item.name + "!");
+		this->maxHP += item.maxHP;
+		this->health = (std::max)(this->health, item.maxHP);
+		this->damage += item.damage;
+		this->critRate += item.critRate;
+		this->armorClass += item.armorClass;
 	}
 };

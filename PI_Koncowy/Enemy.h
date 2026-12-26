@@ -42,6 +42,10 @@ public:
 
 		const std::string critMsg = isCritical ? "Critical hit! " : "";
 
+		if (this->enemyType == EnemyType::Berserker) {
+			this->damage *= 1.1f;
+		}
+
 		if (health == 0 && isAlive) {
 			isAlive = false;
 			//będzie musiał zostać dodany listener na to miejsce w Liście enemy w pokoju, który chowa przeciwnika po tym jak został pokonany

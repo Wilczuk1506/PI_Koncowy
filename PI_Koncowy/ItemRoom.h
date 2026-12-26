@@ -11,6 +11,7 @@ class ItemRoom : public Room {
 		GameManager::Instance().ChangeMessage("Entered ItemRoom");
 		//nwm jak to tutaj zrobić, czy wgl funkcja leave jest potrzebna?
 		//chyba że leave room bedzie mialo 
+		//no i kurwa typek nie dokończył, się nie dowiemy
 	}
 	void LeaveRoom() override {
 		GameManager::Instance().ChangeMessage("Left ItemRoom");
