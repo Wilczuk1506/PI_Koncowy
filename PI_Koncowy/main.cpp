@@ -1,6 +1,5 @@
 ﻿#include <iostream>
 #include <windows.h>
-#include <ctime>
 #include <string>
 #include <thread>
 
@@ -40,8 +39,6 @@ void ShowMessage(std::string message) {
 }
 
 void Start() {
-	srand(static_cast<int>(time(NULL)));
-
 	GameManager::Instance().events.OnMessageChanged.AddListener(
 		[](const std::string& message) {
 			ShowMessage(message);
@@ -57,6 +54,8 @@ void Start() {
 
 int main()
 {
+	//TODO: dodać zbalansowane losowanie statystyk dla przeciwników
+
 	Start();
 
 	Player player;
