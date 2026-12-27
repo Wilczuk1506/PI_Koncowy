@@ -16,7 +16,7 @@ public:
 class GameManager {
 public:
     Events events;
-    int currentFloor = 0;
+    int currentFloor = 1;
 
     void ChangeMessage(std::string message) {
         events.OnMessageChanged.Invoke(message);

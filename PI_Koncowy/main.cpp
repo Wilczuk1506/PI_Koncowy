@@ -60,10 +60,9 @@ int main()
 
 	Start();
 
-	for (int i = 1; i < 20; i++) {
-		ShowMessage(Random::enemy(i).Description());
-		ShowMessage(Random::enemy(i).Description());
-		ShowMessage(Random::enemy(i).Description());
+	Floor floor;
+	for (const auto& room : floor.floorPlan) {
+		room->EnterRoom();
 	}
 
 	//PrepareConsole();

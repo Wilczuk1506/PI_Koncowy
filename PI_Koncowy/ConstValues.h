@@ -3,6 +3,11 @@
 class ConstValues
 {
 public:
+	struct Enemy {
+		struct Tank {
+			inline static const float BONUS_PR = 0.2f;
+		};
+	};
 	struct Passive {
 		struct BaseStats {
 			inline static const int MAX_HP = 10;

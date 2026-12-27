@@ -90,7 +90,7 @@ public:
 	}
 
 	static EnemyType randomEnemyType() {
-		static std::discrete_distribution<int> dist{ 5, 1, 1, 1 };
+		static std::discrete_distribution<int> dist{ 1, 5, 1, 1 }; //normalny, tank, berserk, swift chyba
 
 		return static_cast<EnemyType>(dist(gen));
 	}
@@ -98,6 +98,8 @@ public:
 	static int randomRange(int min, int max, std::optional<double> mean = std::nullopt, double standardDeviation = 10.0) {
 		if (min > max)
 			std::swap(min, max);
+		if (standardDeviation <= 0.0 || !std::isfinite(standardDeviation))
+			standardDeviation = 10.0;
 
 		if (!mean.has_value()) {
 			std::uniform_int_distribution<int> dist(min, max);

@@ -22,6 +22,7 @@ public:
 	int toHitBonus;
 	bool isAlive = true;
 	EnemyType enemyType;
+	int id;
 
 	Enemy(EnemyType enemyType, std::string name, int health, int damage, float physicalResistance, float magicResistance, int toHitBonus) :
 		enemyType(enemyType),
@@ -32,6 +33,8 @@ public:
 		magicResistance(magicResistance),
 		toHitBonus(toHitBonus)
 	{
+		static int counter = 0;
+		this->id = ++counter;
 	}
 
 	void ReduceHealth(int damage, bool isCritical) {
