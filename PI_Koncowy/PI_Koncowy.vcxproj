@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ActionMenuUI.cpp" />
     <ClCompile Include="BossRoom.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyRoom.cpp" />
@@ -158,6 +159,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ActionMenuUI.h" />
     <ClInclude Include="BossRoom.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyRoom.h" />

@@ -55,27 +55,7 @@ void Start() {
 
 int main()
 {
-	//TODO: przedmioty pasywne
-	//Playera można jebnać jako singleton
-
-	Start();
-
-	Floor floor;
-	for (const auto& room : floor.floorPlan) {
-		room->EnterRoom();
-	}
-
-	//PrepareConsole();
-
-	/*while (true) {
-		Floor CurrentFloor;
-		for (const auto& room : CurrentFloor.floorPlan) {
-			room->EnterRoom();
-
-		}
-
-		break;
-	}*/
+	
 
 	return 0;
 }

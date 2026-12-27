@@ -91,7 +91,7 @@ public:
 		}
 	}
 
-	void useItem(std::string itemName, Enemy* targetEnemy = nullptr ) {
+	void usePocketItem(std::string itemName, Enemy* targetEnemy = nullptr ) {
 		if (itemName == ConstValues::PocketItems::Bomb::NAME) {
 			GameManager::Instance().ChangeMessage("Used " + itemName + " on " + targetEnemy->name + "!");
 			targetEnemy->ReduceHealth(ConstValues::PocketItems::Bomb::DAMAGE, false);
