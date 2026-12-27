@@ -10,13 +10,11 @@
 #include "ConstValues.h"
 class Floor {
 public:
-    inline static int currentFloor = 0;
     std::vector<std::unique_ptr<Room>> floorPlan;
     int currentRoom = 0;
 
     Floor() {
-        GenerateFloorPlan(ConstValues::Floor::Starting::SIZE + currentFloor);
-        currentFloor++;
+        GenerateFloorPlan(ConstValues::Floor::Starting::SIZE + GameManager::Instance().currentFloor);
     }
 
     void GenerateFloorPlan(int roomCount) {

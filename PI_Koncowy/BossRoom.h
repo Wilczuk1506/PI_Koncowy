@@ -9,6 +9,7 @@ class BossRoom : public Room {
 	}
 	void LeaveRoom() override {
 		GameManager::Instance().ChangeMessage("Left BossRoom");
+		GameManager::Instance().currentFloor++;
 		//nowe piętro, ale to wsm samo się generuje
 		//boss fight rewards
 	}

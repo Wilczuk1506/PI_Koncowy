@@ -16,20 +16,9 @@ public:
 	bool isInCombat = true;
 
 	void EnterRoom() override {
-		GameManager::Instance().events.OnEnemyDefeated.AddListener([](Enemy& enemy) {});
 		GameManager::Instance().ChangeMessage("Entered EnemyRoom");
+		GameManager::Instance().events.OnEnemyDefeated.AddListener([](Enemy& enemy) {});
 		GameManager::Instance().ChangeMessage("Enemy amount: " + std::to_string(enemies.size()));
-
-		std::string res = "Turn order:";
-		for (int& i : turnOrder) {
-			res += " " + enemies[i].name + " " + std::to_string(i);
-		}
-		GameManager::Instance().ChangeMessage(res);
-		for (Enemy& e : enemies) {
-			GameManager::Instance().ChangeMessage(e.Description());
-
-		}
-
 	}
 	void LeaveRoom() override {
 		GameManager::Instance().events.OnEnemyDefeated.ClearListeners();
