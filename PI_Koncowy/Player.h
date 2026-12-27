@@ -13,7 +13,16 @@
 
 class Player
 {
+private:
+	Player() = default;
 public:
+	static Player& Instance() {
+		static Player instance;
+		return instance;
+	}
+	Player(const Player&) = delete;
+	Player& operator=(const Player&) = delete;
+
 	int maxHP = ConstValues::Player::Starting::MAX_HEALTH;
 	int health = ConstValues::Player::Starting::MAX_HEALTH;
 	int damage = ConstValues::Player::Starting::DAMAGE;

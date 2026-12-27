@@ -65,7 +65,6 @@ int main()
 		ShowMessage(Random::enemy(i).Description());
 		ShowMessage(Random::enemy(i).Description());
 	}
-	Player player;
 
 	//PrepareConsole();
 

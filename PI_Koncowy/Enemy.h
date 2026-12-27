@@ -43,7 +43,7 @@ public:
 		const std::string critMsg = isCritical ? "Critical hit! " : "";
 
 		if (this->enemyType == EnemyType::Berserker) {
-			this->damage *= 1.1f;
+			this->damage = static_cast<int>(damage * 1.1f);
 		}
 
 		if (health == 0 && isAlive) {

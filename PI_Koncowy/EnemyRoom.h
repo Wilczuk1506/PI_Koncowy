@@ -41,9 +41,7 @@ public:
 			if (enemies[i].enemyType != EnemyType::Swift) {
 				turnOrder.push_back(i);
 			}
-		}
-
-		
+		}		
 	}
 
 	EnemyRoom() {
@@ -54,6 +52,7 @@ public:
 			enemies.push_back(Random::enemy(GameManager::Instance().currentFloor));
 			roomRewardPocketItemNames.push_back(Random::pocketItemName());
 		}
+		ApplyEnemyTypes();
 	}
 
 	void GrantRoomRewards(Player& player) {
